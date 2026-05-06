@@ -1,0 +1,45 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.Master.cs" Inherits="OnGUI.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style>
+        .container{
+            width:100%;
+            display:flex;
+        }
+        .left, .right{
+            width:15%;
+            height:auto;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class ="container">
+            <div class="left">
+            <h2>Nhà sản xuất</h2>
+                <asp:DataList ID="DataList1" runat="server">
+                    <ItemTemplate>
+                        <asp:LinkButton ID="LinkButton1" runat="server" Text='<%# Eval("TenNSX") %>'></asp:LinkButton>
+                    </ItemTemplate>
+
+                </asp:DataList>
+            </div>
+            <div class ="content">
+                 <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+ </asp:ContentPlaceHolder>
+            </div>
+            <div class ="right">
+
+            </div>
+
+         
+        </div>
+    </form>
+</body>
+</html>
